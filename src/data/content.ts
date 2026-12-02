@@ -4,6 +4,7 @@ import { maincharacter, plottwists, popculture, redflags, twoam } from './packs/
 import { hello, please, feelings, questions, yesno, outandabout } from './packs/firststeps';
 import { smalltalk, reactions, plans, manners } from './packs/comfortable';
 import { tierOf } from './levels';
+import { SITCOM } from './sitcom';
 import type { Expression, Pack, Tier } from './types';
 
 /** The SIDEYE level of a pack: the level most of its expressions have (ties → easier). */
@@ -11,6 +12,14 @@ function packTier(p: Pack): Tier {
   const n = [0, 0, 0, 0, 0, 0];
   p.expressions.forEach((x) => n[tierOf(x)]++);
   return ([1, 2, 3, 4, 5] as Tier[]).reduce((best, t) => (n[t] > n[best] ? t : best), 1 as Tier);
+}
+
+/** THE GANG version of the situation and of the line said to you (the English taught is unchanged). */
+function withGang(x: Expression): Expression {
+  const g = SITCOM[x.id];
+  if (!g) return x;
+  const [who, scene, cue0] = g;
+  return { ...x, ...(who ? { who } : {}), scene, cue: [cue0 ?? x.cue[0], x.cue[1], x.cue[2]] };
 }
 
 /**
@@ -27,7 +36,7 @@ export const PACKS: (Pack & { tier: Tier })[] = RAW_PACKS.map((p, i) => ({
   ...p,
   tier: packTier(p),
   order: i,
-  expressions: p.expressions.map((x) => ({ ...x, tier: tierOf(x) })),
+  expressions: p.expressions.map((x) => withGang({ ...x, tier: tierOf(x) })),
 }))
   .sort((a, b) => a.tier - b.tier || a.order - b.order)
   .map((p, i) => ({ ...p, vol: i + 1 }));

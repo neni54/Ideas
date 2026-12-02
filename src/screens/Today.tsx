@@ -1,3 +1,7 @@
+import { openStoryNext } from './Stories';
+import { GangAvatar } from '../components/Gang';
+import { CAST_BY_ID, isCastId } from '../data/cast';
+import { readingLevelFor, storyOfTheDay } from '../data/stories';
 import { motion } from 'framer-motion';
 import { Logo } from '../components/Logo';
 import { InstallCard } from '../components/Pwa';
@@ -35,6 +39,7 @@ export function Today() {
   const today = dayKey();
   const { level, into, need } = levelFromXp(s.xp);
   const line = dailyLine(today);
+  const tonight = storyOfTheDay(today, readingLevelFor(currentLevel(s.cards).tier));
   const eng = currentLevel(s.cards);
   const engLevel = LEVEL_BY_TIER[eng.tier];
   const weekly = weeklyPack(today, level);
@@ -152,6 +157,11 @@ export function Today() {
       <section className="potd daily-line">
         <div className="eyebrow">The Daily Line · {LEVEL_BY_TIER[line.tier].range}</div>
         <p className="potd-en">{line.en}</p>
+        {line.who && (
+          <p className="dl-who">
+            <GangAvatar who={line.who} size={20} /> {CAST_BY_ID[line.who].name}, {CAST_BY_ID[line.who].job.toLowerCase()}
+          </p>
+        )}
         <p className="potd-es">{line.es}</p>
         {line.note && <p className="dl-note">{line.note}</p>}
         <div className="potd-actions">
@@ -174,6 +184,20 @@ export function Today() {
           )}
         </div>
       </section>
+
+      <button className="tonight" onClick={() => { openStoryNext(tonight.id); s.go('stories'); }}>
+        <span className="gang-faces">
+          {[...new Set(tonight.lines.map((l) => l.who).filter(isCastId))].slice(0, 2).map((w) => (
+            <GangAvatar key={w} who={w} size={34} />
+          ))}
+        </span>
+        <span>
+          <span className="eyebrow">Tonight on SIDEYE</span>
+          <b>{tonight.title}</b>
+          <small>{tonight.logline}</small>
+        </span>
+        <Icon name="arrow" size={16} />
+      </button>
 
       {due > 0 && (
         <button className="memory-cta" onClick={() => s.start({ kind: 'memory' })}>

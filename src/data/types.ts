@@ -1,3 +1,5 @@
+import type { CastId } from './cast';
+
 export type Cefr = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
 
 /** SIDEYE level: 1 FIRST STEPS … 5 THINK IN ENGLISH. */
@@ -61,6 +63,8 @@ export interface Expression {
   calques: [string, string];
   /** [Situation (Spanish), similar rival expression, the difference]. */
   battle: [string, string, string];
+  /** THE GANG: who says `cue[0]` to you (see data/cast.ts). Set from data/sitcom.ts. */
+  who?: CastId;
 }
 
 export interface Pack {

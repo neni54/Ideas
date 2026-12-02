@@ -1,3 +1,4 @@
+import { Speaker } from '../components/Gang';
 import { LevelTag } from '../components/LevelTag';
 import { XP_BY_TIER, tierOf } from '../data/levels';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -146,7 +147,7 @@ export function Twist() {
             </p>
             {sc.lines.map(([who, text], k) => (
               <motion.div key={k} className="cue" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + k * 0.45 }}>
-                <span className="speaker">{who}</span>
+                <Speaker name={who} />
                 <p>{text}</p>
               </motion.div>
             ))}
@@ -154,7 +155,7 @@ export function Twist() {
               {revealed && (
                 <motion.div className="cue cue-twist" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45 }}>
                   <span className="twist-tag">The twist</span>
-                  <span className="speaker">{sc.twist[0]}</span>
+                  <Speaker name={sc.twist[0]} />
                   <p>{sc.twist[1]}</p>
                 </motion.div>
               )}

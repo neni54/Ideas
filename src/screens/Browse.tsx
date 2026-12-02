@@ -9,7 +9,9 @@ import { IN_RUN_MODES, MODES, MODE_BY_ID } from '../data/meta';
 import { dueIds } from '../engine/srs';
 import { packMastery, playerLevel, useGame, useGate, type RunMode } from '../store/game';
 import { packHasNew } from '../engine/session';
-import { TWIST_COLLECTIONS } from '../data/twists';
+import { SCENES, TWIST_COLLECTIONS } from '../data/twists';
+import { STORIES } from '../data/stories';
+import { LINES } from '../data/voiceacting';
 
 /* ───────────── Library ───────────── */
 
@@ -148,7 +150,7 @@ export function Games() {
   const due = dueIds(s.cards, Date.now()).length;
   return (
     <div className="screen games">
-      <div className="eyebrow">Juegos · 11 modos</div>
+      <div className="eyebrow">Juegos · 11 modos + Stories</div>
       <h1 className="display">Same phrases. Eleven ways to get them wrong.</h1>
       <p className="muted lead">Cada modo entrena una habilidad distinta. Las expresiones salen de tus colecciones abiertas.</p>
       {!gate.canLearnNew && <p className="locked-note">Modo repaso: hoy los juegos usan solo expresiones que ya has visto. El contenido nuevo vuelve {gate.state === 'review-first' ? 'al terminar el repaso de ayer' : 'mañana'}.</p>}
@@ -167,11 +169,17 @@ export function Games() {
         </button>
       </div>
       <section className="premium">
+        <button className="premium-card stories-card" onClick={() => s.go('stories')}>
+          <span className="eyebrow">Nuevo · episodios</span>
+          <b>SIDEYE Stories</b>
+          <small>Mia, Jake, Sarah, Alex, Emma y Daniel en episodios cortos. Lee en inglés, pilla el humor y lo que quieren decir de verdad.</small>
+          <span className="feature-stat">{STORIES.length} episodios · 3 niveles de lectura</span>
+        </button>
         <button className="premium-card twist-card" onClick={() => s.start({ kind: 'twist' })}>
           <span className="eyebrow">Nuevo · escenas</span>
           <b>The Unexpected Twist</b>
           <small>Escenas cortas, un diálogo y una última frase que no significa lo que dice.</small>
-          <span className="feature-stat">{s.byMode.twist?.a ? `${Math.round((s.byMode.twist.c / s.byMode.twist.a) * 100)}% aciertos` : '36 escenas originales'}</span>
+          <span className="feature-stat">{s.byMode.twist?.a ? `${Math.round((s.byMode.twist.c / s.byMode.twist.a) * 100)}% aciertos` : `${SCENES.length} escenas originales`}</span>
         </button>
         <div className="twist-cols">
           {TWIST_COLLECTIONS.map((c) => (
@@ -184,7 +192,7 @@ export function Games() {
           <span className="eyebrow">Nuevo · audio</span>
           <b>Voice Acting</b>
           <small>La misma frase, dicha de otra forma, significa otra cosa. Escucha y decide.</small>
-          <span className="feature-stat">{s.byMode.voice?.a ? `${Math.round((s.byMode.voice.c / s.byMode.voice.a) * 100)}% aciertos` : '12 frases · 36 interpretaciones'}</span>
+          <span className="feature-stat">{s.byMode.voice?.a ? `${Math.round((s.byMode.voice.c / s.byMode.voice.a) * 100)}% aciertos` : `${LINES.length} frases · ${LINES.reduce((n, l) => n + l.deliveries.length, 0)} interpretaciones`}</span>
         </button>
       </section>
       <ul className="mode-list">

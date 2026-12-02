@@ -13,7 +13,7 @@ import { LEARNING_RUNS, afterReview, afterSession, gateFor, gateWithChance, next
 import { EXTRA_CHANCE_PRICE, isPerfect, lessonKey, type TokenMove } from '../engine/tokens';
 import { BADGE_BY_ID, canBuy, type PurchaseCheck } from '../badges/catalog';
 
-export type Screen = 'today' | 'library' | 'games' | 'phrases' | 'translate' | 'profile' | 'shop' | 'play' | 'quickfire' | 'memory' | 'twist' | 'voice' | 'results';
+export type Screen = 'today' | 'library' | 'games' | 'phrases' | 'translate' | 'profile' | 'shop' | 'play' | 'quickfire' | 'memory' | 'twist' | 'voice' | 'results' | 'stories';
 export type RunMode = Challenge['mode'];
 export type RunKind = Run['kind'];
 

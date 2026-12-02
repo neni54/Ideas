@@ -1,3 +1,5 @@
+import { GangAvatar } from '../components/Gang';
+import { CAST_BY_ID } from '../data/cast';
 import { LevelTag } from '../components/LevelTag';
 import { XP_BY_TIER, tierOf } from '../data/levels';
 import { motion } from 'framer-motion';
@@ -201,6 +203,11 @@ export function VoiceActing() {
             <LevelTag item={r.line} />
           </span>
         </div>
+        {r.line.who && (
+          <p className="voice-who">
+            <GangAvatar who={r.line.who} size={22} /> {CAST_BY_ID[r.line.who].name} <small>{CAST_BY_ID[r.line.who].job}</small>
+          </p>
+        )}
         <p className="voice-line">“{r.line.text}”</p>
         <Stage clip={clipOf(r)} label={r.line.text} />
         <div className="voice-tools">
@@ -240,7 +247,15 @@ export function VoiceActing() {
             </p>
             <div className="label">Por qué el tono cambia el significado</div>
             <p className="reveal-explain">{r.delivery.explain}</p>
-            <p className="note">{r.line.context}</p>
+            <p className="note">
+              {r.line.who && <GangAvatar who={r.line.who} size={20} />} {r.line.context}
+              {r.delivery.scene && (
+                <>
+                  {' '}
+                  <b>Esta vez:</b> {r.delivery.scene}
+                </>
+              )}
+            </p>
             <div className="label">Compara las interpretaciones</div>
             <ul className="takes">
               {r.line.deliveries.map((d) => {

@@ -18,7 +18,8 @@
     "ios:open": "cap open ios",
     "test:badges": "npx --yes tsx --tsconfig tsconfig.json tests/badges.test.tsx",
     "test:tokens": "bash tests/run-tokens-tests.sh",
-    "test:levels": "npx --yes tsx --tsconfig tsconfig.json tests/levels.test.ts"
+    "test:levels": "npx --yes tsx --tsconfig tsconfig.json tests/levels.test.ts",
+    "test:gang": "npx --yes tsx --tsconfig tsconfig.json tests/gang.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.6.0",

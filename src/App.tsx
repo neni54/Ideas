@@ -8,6 +8,7 @@ import { TokensSheet } from './components/Tokens';
 import { Logo } from './components/Logo';
 import { Translate } from './screens/Translate';
 import { Twist } from './screens/Twist';
+import { Stories } from './screens/Stories';
 import { VoiceActing } from './screens/VoiceActing';
 import { useServices } from './services/api';
 import { BottomNav, Toasts } from './components/ui';
@@ -94,6 +95,7 @@ export default function App() {
     translate: <Translate />,
     profile: <Profile />,
     shop: <Shop />,
+    stories: <Stories />,
     play: <Play key={runId} />,
     quickfire: <QuickFire key={runId} />,
     memory: <Memory key={runId} />,

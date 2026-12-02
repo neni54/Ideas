@@ -4,6 +4,7 @@ import { play } from '../audio/voice';
 import { Highlight } from '../components/ExpressionCard';
 import { Speak, toneFor } from '../components/Speak';
 import { Icon } from '../components/ui';
+import { GangAvatar, speakerOf } from '../components/Gang';
 import { PACK_BY_ID, lineOf, plain, splitChunk } from '../data/content';
 import { INTENTS } from '../data/meta';
 import type { Challenge, Option } from '../engine/challenges';
@@ -111,15 +112,15 @@ export function NaturalView(p: ModeProps) {
 /* 4 ─ What would you say? (chat) */
 export function ReplyView(p: ModeProps) {
   const { c, picked, hidden, onPick } = p;
-  const name = ['Alex', 'Sam', 'Jordan', 'Riley', 'Morgan', 'Casey'][c.x.id.length % 6];
+  const sp = speakerOf(c.x);
   return (
     <>
       <div className="chat">
         <div className="chat-head">
-          <span className="avatar">{name[0]}</span>
+          <GangAvatar who={c.x.who} name={sp.name} color={sp.color} />
           <div>
-            <b>{name}</b>
-            <small>{picked ? (picked.kind === 'right' ? 'typing…' : 'seen') : 'online'}</small>
+            <b>{sp.name}</b>
+            <small>{picked ? (picked.kind === 'right' ? 'typing…' : 'seen') : sp.gang ? sp.job : 'online'}</small>
           </div>
         </div>
         <p className="chat-context">{c.x.scene}</p>
@@ -184,7 +185,7 @@ export function CompleteView(p: ModeProps) {
     <>
       <div className="transcript">
         <div className="line">
-          <span className="who">Them</span>
+          <span className="who">{speakerOf(c.x).name}</span>
           <p>{c.x.cue[0]}</p>
         </div>
         <div className="line you">
